@@ -1,8 +1,30 @@
-### Chesu no Kai
+# Chesu no Kai
 
-- "Chesu no Kai," which translates to "Chess with Friends" in Japanese.
-- It's an online chess platform that not only allows users to play chess with friends but also supports video calls and chat simultaneously, enhancing the interactive gaming experience. The platform includes features such as live chess gameplay, video communication, and a chat system, making it a comprehensive social gaming experience.
-- Users can play their friends anonymously via link.
-- Tech stack: React, Node.js, Express, Socket.IO, WebRTC
+"Chesu no Kai" is meant as "Chess with Friends". It is an online chess game you play with a friend by sending them a link, with a video call alongside the board.
 
-Link to the backend: [Backend](https://github.com/desmonub/Chesu-no-Kai-backend)
+This is the frontend. The server is in [Chesu-no-Kai-backend](https://github.com/desmonub/Chesu-no-Kai-backend). Built with React, Konva, Socket.IO and WebRTC (simple-peer).
+
+## Run it locally
+
+Start the [backend](https://github.com/desmonub/Chesu-no-Kai-backend) first (it listens on port 8000), then:
+
+```bash
+npm ci
+npm start
+```
+
+Open http://localhost:3000, pick a name, and open the invite link in a second window.
+
+The server address is in `src/connection/socket.js` and the address used in invite links is `domainName` in `src/chess/ui/chessgame.js`. Both point at localhost, so change them before deploying. `firebase.json` is set up to serve the `public` folder; point it at `build` to host the built app.
+
+## Notes
+
+- Pawns always promote to a queen.
+- There is no text chat.
+- Piece images are loaded from Wikimedia, so the board needs an internet connection.
+- `npm test` fails: the one test is still the Create React App placeholder.
+- The frontend uses Socket.IO client 2, so it needs a 2.x server.
+
+## Credits
+
+The code started from Jack He's [multiplayer-chess-game](https://github.com/ProjectsByJackHe/multiplayer-chess-game), and the app still says "Made with ❤️ by devTech".
